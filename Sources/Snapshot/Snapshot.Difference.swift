@@ -20,6 +20,6 @@ extension Snapshot {
 extension Snapshot.Difference: CustomStringConvertible {
     public var description: String {
         guard !lines.isEmpty else { return summary }
-        return summary + "\n" + lines.map(\.description).joined(separator: "\n")
+        return summary + "\n" + lines.map { $0.description }.joined(separator: "\n")
     }
 }
