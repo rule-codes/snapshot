@@ -1,9 +1,0 @@
-description: "Test-independent snapshot representations, comparisons, differences, normalization, redaction, and capture strategies."
-topics:
-  - primitives
-  - snapshot
-  - diff
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
