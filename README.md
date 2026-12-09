@@ -1,6 +1,6 @@
 # snapshot
 
-Use this package when you need to describe how a value becomes a snapshot and how two snapshots are compared, without committing to a test runner or to storage. Start from `Snapshot.Strategy<Input, Output>`, which bundles a capture, a `Snapshot.Representation<Value>` for bytes on disk and a `Snapshot.Comparison<Value>` that produces a `Snapshot.Difference`; use `Snapshot.Faceted<Input, Output>` to capture several named views of one input. The package never reads or writes reference files and never decides pass or fail: `Snapshot.Strategy.suffix` is only a hint for whoever stores the bytes. For recording, reference handling and pass/fail results inside a test run, use `Test.Snapshot.Strategy` from the sibling swift-test.
+Use this package when you need to describe how a value becomes a snapshot and how two snapshots are compared, without committing to a test runner or to storage. Start from `Snapshot.Strategy<Input, Output>`, which bundles a capture, a `Snapshot.Representation<Value>` for bytes on disk and a `Snapshot.Comparison<Value>` that produces a `Snapshot.Difference`; use `Snapshot.Faceted<Input, Output>` to capture several named views of one input. The package never reads or writes reference files and never decides pass or fail: `Snapshot.Strategy.suffix` is only a hint for whoever stores the bytes. For recording, reference handling and pass/fail results inside a test run, use `Test.Snapshot.Strategy` from the sibling test.
 
 ## Laws
 
