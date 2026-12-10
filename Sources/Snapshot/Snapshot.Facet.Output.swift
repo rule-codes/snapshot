@@ -1,6 +1,6 @@
 extension Snapshot.Facet {
 
-    public struct Output: Sendable {
+    @frozen public struct Output: Sendable {
         public let name: String
         public let value: Value
 

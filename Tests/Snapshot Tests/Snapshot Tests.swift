@@ -1,3 +1,4 @@
+import Difference
 import Snapshot
 import Testing
 

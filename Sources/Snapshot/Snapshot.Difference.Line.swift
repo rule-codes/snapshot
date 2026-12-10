@@ -1,6 +1,6 @@
 extension Snapshot.Difference {
 
-    public enum Line: Sendable, Hashable {
+    @frozen public enum Line: Sendable, Hashable {
         case context(String)
         case removed(String)
         case added(String)

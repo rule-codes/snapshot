@@ -1,6 +1,8 @@
+public import Difference
+
 extension Snapshot {
 
-    public struct Difference: Sendable, Hashable {
+    @frozen public struct Difference: Sendable, Hashable {
         public let summary: String
         public let lines: [Line]
         public let changes: [Change]
@@ -15,6 +17,11 @@ extension Snapshot {
             self.changes = changes
         }
     }
+}
+
+extension Snapshot.Difference {
+
+    public typealias Change = Difference::Difference.Change<[String], String>
 }
 
 extension Snapshot.Difference: CustomStringConvertible {

@@ -1,6 +1,6 @@
 extension Snapshot {
 
-    public struct Comparison<Value: Sendable>: Sendable {
+    @frozen public struct Comparison<Value: Sendable>: Sendable {
         public let difference: @Sendable (Value, Value) -> Difference?
 
         public init(

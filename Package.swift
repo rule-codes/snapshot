@@ -21,20 +21,26 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/sequence",
             branch: "main"
-        )
+        ),
+        .package(
+            url: "https://github.com/rule-codes/difference",
+            branch: "main"
+        ),
     ],
     targets: [
         .target(
             name: "Snapshot",
             dependencies: [
-                .product(name: "Sequence", package: "sequence")
+                .product(name: "Sequence", package: "sequence"),
+                .product(name: "Difference", package: "difference"),
             ],
             path: "Sources/Snapshot"
         ),
         .testTarget(
             name: "Snapshot Tests",
             dependencies: [
-                .target(name: "Snapshot")
+                .target(name: "Snapshot"),
+                .product(name: "Difference", package: "difference"),
             ],
             path: "Tests/Snapshot Tests"
         ),

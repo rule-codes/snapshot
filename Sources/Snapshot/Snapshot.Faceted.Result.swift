@@ -1,6 +1,6 @@
 extension Snapshot.Faceted {
 
-    public struct Result: Sendable {
+    @frozen public struct Result: Sendable {
         public let primary: Output
         public let facets: [Snapshot.Facet<Never, Output>.Output]
 

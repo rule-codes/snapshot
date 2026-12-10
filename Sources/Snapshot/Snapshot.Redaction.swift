@@ -1,6 +1,6 @@
 extension Snapshot {
 
-    public struct Redaction<Value: Sendable>: Sendable {
+    @frozen public struct Redaction<Value: Sendable>: Sendable {
         public let apply: @Sendable (Value) -> Value
 
         public init(apply: @escaping @Sendable (Value) -> Value) {

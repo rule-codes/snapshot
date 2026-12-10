@@ -1,6 +1,6 @@
 extension Snapshot {
 
-    public struct Representation<Value: Sendable>: Sendable {
+    @frozen public struct Representation<Value: Sendable>: Sendable {
         public let encode: @Sendable (Value) -> [UInt8]
         public let decode: @Sendable ([UInt8]) -> Value?
 
