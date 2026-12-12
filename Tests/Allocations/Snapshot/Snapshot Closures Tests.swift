@@ -24,6 +24,19 @@
         }
 
         @Test
+        func `The identity capture of a generic strategy keeps one closure context`() {
+            Self.record("Snapshot.Strategy.init(suffix:representation:comparison:)", expected: 1) {
+                Benchmark.consume(
+                    Snapshot.Strategy<Int, Int>(
+                        suffix: "txt",
+                        representation: Self.strategy.representation,
+                        comparison: Self.strategy.comparison
+                    )
+                )
+            }
+        }
+
+        @Test
         func `A synchronous capture is kept in one closure context`() {
             Self.record("Snapshot.Strategy.init(suffix:representation:comparison:capture:)", expected: 1) {
                 Benchmark.consume(
