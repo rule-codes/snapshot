@@ -71,11 +71,9 @@ extension Snapshot.Strategy where Input == Output {
         representation: Snapshot.Representation<Output>,
         comparison: Snapshot.Comparison<Output>
     ) {
-        self.init(
-            suffix: suffix,
-            representation: representation,
-            comparison: comparison,
-            capture: { $0 }
-        )
+        self.suffix = suffix
+        self.representation = representation
+        self.comparison = comparison
+        self.capture = { $0 }
     }
 }
