@@ -109,3 +109,18 @@ extension `Snapshot Tests`.Integration {
         #expect(result.facets.map(\.value) == ["value"])
     }
 }
+
+private final class Box {
+    var value: Int
+    init(_ value: Int) { self.value = value }
+}
+
+extension `Snapshot Tests`.Integration {
+    @Test
+    func `a strategy takes an input that is not Sendable`() async {
+        let strategy = Snapshot.Strategy<Box, String>.description().pullback { (box: Box) in
+            "\(box.value)"
+        }
+        #expect(await strategy.capture(Box(7)) == "7")
+    }
+}

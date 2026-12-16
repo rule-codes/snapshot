@@ -2,7 +2,7 @@ import _Concurrency
 
 extension Snapshot {
 
-    @frozen public struct Strategy<Input: Sendable, Output: Sendable>: Sendable {
+    @frozen public struct Strategy<Input, Output: Sendable>: Sendable {
         public let suffix: String?
         public let representation: Representation<Output>
         public let comparison: Comparison<Output>
@@ -35,7 +35,7 @@ extension Snapshot {
 }
 
 extension Snapshot.Strategy {
-    public func pullback<NewInput: Sendable>(
+    public func pullback<NewInput>(
         _ transform: @escaping @Sendable (NewInput) -> Input
     ) -> Snapshot.Strategy<NewInput, Output> {
         Snapshot.Strategy<NewInput, Output>(
