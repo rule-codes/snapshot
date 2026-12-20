@@ -3,13 +3,23 @@ extension Snapshot.Strategy where Output == String {
     public static func description<Value: CustomStringConvertible & SendableMetatype>()
         -> Snapshot.Strategy<Value, String>
     {
-        Snapshot.Strategy<String, String>.lines.pullback { $0.description }
+        Snapshot.Strategy<Value, String>(
+            suffix: "txt",
+            representation: .text,
+            comparison: .lines,
+            capture: { (value: Value) async -> String in value.description }
+        )
     }
 
     public static func debugDescription<Value: CustomDebugStringConvertible & SendableMetatype>()
         -> Snapshot.Strategy<Value, String>
     {
-        Snapshot.Strategy<String, String>.lines.pullback { $0.debugDescription }
+        Snapshot.Strategy<Value, String>(
+            suffix: "txt",
+            representation: .text,
+            comparison: .lines,
+            capture: { (value: Value) async -> String in value.debugDescription }
+        )
     }
 }
 
@@ -17,7 +27,12 @@ extension Snapshot.Strategy where Output == String {
     extension Snapshot.Strategy where Output == String {
 
         public static func description<Value>() -> Snapshot.Strategy<Value, String> {
-            Snapshot.Strategy<String, String>.lines.pullback { String(describing: $0) }
+            Snapshot.Strategy<Value, String>(
+                suffix: "txt",
+                representation: .text,
+                comparison: .lines,
+                capture: { (value: Value) async -> String in String(describing: value) }
+            )
         }
 
         public static var dump: Self {
@@ -25,7 +40,7 @@ extension Snapshot.Strategy where Output == String {
                 suffix: "txt",
                 representation: .text,
                 comparison: .lines,
-                capture: { (input: Input) -> String in
+                capture: { (input: Input) async -> String in
                     var output = ""
                     Swift.dump(input, to: &output)
                     return output

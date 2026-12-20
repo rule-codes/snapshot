@@ -62,5 +62,56 @@
             Self.record("Snapshot.Normalization.followed(by:)", expected: 1) { Benchmark.consume(normalization.followed(by: normalization)) }
             Self.record("Snapshot.Redaction.followed(by:)", expected: 1) { Benchmark.consume(redaction.followed(by: redaction)) }
         }
+
+        @Test
+        func `A synchronous capture wrapped for the async field keeps one closure context`() {
+            Self.record(
+                "Snapshot.Strategy.init(suffix: String?, representation: Representation<Output>, comparison: Comparison<Output>, capture: (Input) -> Output)",
+                expected: 1
+            ) {
+                Benchmark.consume(
+                    Snapshot.Strategy<Int, Int>(
+                        suffix: "txt",
+                        representation: Self.strategy.representation,
+                        comparison: Self.strategy.comparison,
+                        capture: { (value: Int) -> Int in value }
+                    )
+                )
+            }
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `Capturing through a faceted strategy builds one array of outputs`() async {
+            let faceted = Snapshot.Faceted<Int, Int>(
+                primary: Self.strategy,
+                facets: [Snapshot.Facet<Int, Int>(name: "facet", strategy: Self.strategy)]
+            )
+            await Self.record("Snapshot.Faceted.capture(_:)", expected: 1) {
+                Benchmark.consume(await faceted.capture(0))
+            }
+        }
+
+        @Test
+        func `The description and dump strategies keep one closure context`() {
+            Self.record("Snapshot.Strategy.description()", expected: 1) {
+                Benchmark.consume(Snapshot.Strategy<Int, String>.description() as Snapshot.Strategy<Int, String>)
+            }
+            Self.record("Snapshot.Strategy.dump", expected: 1) { Benchmark.consume(Snapshot.Strategy<Int, String>.dump) }
+        }
+
+        @Test
+        func `The debug description strategy keeps one closure context`() {
+            Self.record("Snapshot.Strategy.debugDescription()", expected: 1) {
+                Benchmark.consume(Snapshot.Strategy<String, String>.debugDescription() as Snapshot.Strategy<String, String>)
+            }
+        }
+
+        @Test
+        func `A faceted result holds its outputs without allocating`() {
+            let outputs: [Snapshot.Facet<Never, Int>.Output] = []
+            Self.record("Snapshot.Faceted.Result.init(primary:facets:)", expected: 0) {
+                Benchmark.consume(Snapshot.Faceted<Int, Int>.Result(primary: 0, facets: outputs))
+            }
+        }
     }
 #endif
