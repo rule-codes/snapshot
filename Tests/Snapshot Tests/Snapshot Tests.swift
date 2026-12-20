@@ -81,7 +81,7 @@ extension `Snapshot Tests`.`Edge Case` {
 }
 
 extension `Snapshot Tests`.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `strategy composition captures normalized redacted output`() async {
         let strategy = Snapshot.Strategy<String, String>.lines
             .pullback { (value: Int) in " value: \(value) " }
@@ -92,7 +92,7 @@ extension `Snapshot Tests`.Integration {
         #expect(strategy.suffix == "txt")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `faceted capture evaluates primary and named strategies`() async {
         let lines = Snapshot.Strategy<String, String>.lines
         let faceted = Snapshot.Faceted(
@@ -116,7 +116,7 @@ private final class Box {
 }
 
 extension `Snapshot Tests`.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a strategy takes an input that is not Sendable`() async {
         let strategy = Snapshot.Strategy<Box, String>.description().pullback { (box: Box) in
             "\(box.value)"
