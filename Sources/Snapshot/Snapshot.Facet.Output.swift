@@ -1,6 +1,6 @@
 extension Snapshot.Facet {
 
-    @frozen public struct Output: Sendable {
+    @frozen public struct Output {
         public let name: String
         public let value: Value
 
@@ -10,3 +10,6 @@ extension Snapshot.Facet {
         }
     }
 }
+
+extension Snapshot.Facet.Output: Swift.Equatable where Input: Swift.Equatable, Value: Swift.Equatable {}
+extension Snapshot.Facet.Output: Swift.Hashable where Input: Swift.Hashable, Value: Swift.Hashable {}

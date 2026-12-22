@@ -1,6 +1,6 @@
 extension Snapshot {
 
-    @frozen public struct Facet<Input, Value: Sendable>: Sendable {
+    @frozen public struct Facet<Input, Value: Sendable> {
         public let name: String
         public let strategy: Strategy<Input, Value>
 

@@ -2,7 +2,7 @@ public import Difference
 
 extension Snapshot {
 
-    @frozen public struct Difference: Sendable, Hashable {
+    @frozen public struct Difference: Hashable {
         public let summary: String
         public let lines: [Line]
         public let changes: [Change]

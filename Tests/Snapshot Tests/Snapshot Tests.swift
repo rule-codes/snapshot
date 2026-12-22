@@ -124,3 +124,55 @@ extension `Snapshot Tests`.Integration {
         #expect(await strategy.capture(Box(7)) == "7")
     }
 }
+
+private struct Named: CustomStringConvertible, CustomDebugStringConvertible {
+    var description: String { "described" }
+    var debugDescription: String { "debugged" }
+}
+
+extension `Snapshot Tests`.Unit {
+    @Test
+    func `text and bytes strategies keep their input and name their difference`() async {
+        let text = Snapshot.Strategy<String, String>.text
+        let bytes = Snapshot.Strategy<[UInt8], [UInt8]>.bytes
+
+        #expect(await text.capture("héllo") == "héllo")
+        #expect(text.suffix == "txt")
+        #expect(text.comparison.difference("old", "new")?.summary == "Text content differs")
+        #expect(await bytes.capture([0, 255]) == [0, 255])
+        #expect(bytes.suffix == "bin")
+        #expect(bytes.comparison.difference([0], [1])?.summary == "Binary content differs")
+    }
+
+    @Test
+    func `description strategies capture the description each asks for`() async {
+        let described: Snapshot.Strategy<Named, String> = .description()
+        let debugged: Snapshot.Strategy<Named, String> = .debugDescription()
+        let reflected: Snapshot.Strategy<Int?, String> = .description()
+
+        #expect(await described.capture(Named()) == "described")
+        #expect(await debugged.capture(Named()) == "debugged")
+        #expect(await reflected.capture(7) == "Optional(7)")
+    }
+
+    @Test
+    func `the dump strategy captures the structure of a value`() async {
+        let dump = Snapshot.Strategy<[Int], String>.dump
+
+        #expect(await dump.capture([7]) == "▿ 1 element\n  - 7\n")
+    }
+
+    @Test
+    func `a synchronous capture becomes the strategy's capture`() async {
+        let double: @Sendable (Int) -> String = { "\($0 * 2)" }
+        let strategy = Snapshot.Strategy<Int, String>(
+            suffix: nil,
+            representation: .text,
+            comparison: .lines,
+            capture: double
+        )
+
+        #expect(await strategy.capture(21) == "42")
+        #expect(strategy.suffix == nil)
+    }
+}

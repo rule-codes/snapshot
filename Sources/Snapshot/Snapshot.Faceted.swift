@@ -2,7 +2,7 @@ import _Concurrency
 
 extension Snapshot {
 
-    @frozen public struct Faceted<Input, Output: Sendable>: Sendable {
+    @frozen public struct Faceted<Input, Output: Sendable> {
         public let primary: Strategy<Input, Output>
         public let facets: [Facet<Input, Output>]
 

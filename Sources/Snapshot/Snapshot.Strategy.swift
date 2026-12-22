@@ -2,7 +2,7 @@ import _Concurrency
 
 extension Snapshot {
 
-    @frozen public struct Strategy<Input, Output: Sendable>: Sendable {
+    @frozen public struct Strategy<Input, Output: Sendable> {
         public let suffix: String?
         public let representation: Representation<Output>
         public let comparison: Comparison<Output>
