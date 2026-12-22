@@ -131,7 +131,7 @@ private struct Named: CustomStringConvertible, CustomDebugStringConvertible {
 }
 
 extension `Snapshot Tests`.Unit {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `text and bytes strategies keep their input and name their difference`() async {
         let text = Snapshot.Strategy<String, String>.text
         let bytes = Snapshot.Strategy<[UInt8], [UInt8]>.bytes
@@ -144,7 +144,7 @@ extension `Snapshot Tests`.Unit {
         #expect(bytes.comparison.difference([0], [1])?.summary == "Binary content differs")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `description strategies capture the description each asks for`() async {
         let described: Snapshot.Strategy<Named, String> = .description()
         let debugged: Snapshot.Strategy<Named, String> = .debugDescription()
@@ -155,14 +155,14 @@ extension `Snapshot Tests`.Unit {
         #expect(await reflected.capture(7) == "Optional(7)")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the dump strategy captures the structure of a value`() async {
         let dump = Snapshot.Strategy<[Int], String>.dump
 
         #expect(await dump.capture([7]) == "▿ 1 element\n  - 7\n")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a synchronous capture becomes the strategy's capture`() async {
         let double: @Sendable (Int) -> String = { "\($0 * 2)" }
         let strategy = Snapshot.Strategy<Int, String>(
