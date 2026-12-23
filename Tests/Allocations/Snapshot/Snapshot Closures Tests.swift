@@ -100,6 +100,16 @@
         }
 
         @Test
+        func `The description strategy of a value with a description keeps one closure context`() {
+            Self.record(
+                "Snapshot.Strategy.description() where Output == String, Value: CustomStringConvertible & SendableMetatype",
+                expected: 1
+            ) {
+                Benchmark.consume(Snapshot.Strategy<Int, String>.description() as Snapshot.Strategy<Int, String>)
+            }
+        }
+
+        @Test
         func `The debug description strategy keeps one closure context`() {
             Self.record("Snapshot.Strategy.debugDescription()", expected: 1) {
                 Benchmark.consume(Snapshot.Strategy<String, String>.debugDescription() as Snapshot.Strategy<String, String>)
