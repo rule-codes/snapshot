@@ -1,1 +1,1 @@
-@frozen public enum Snapshot {}
+public enum Snapshot {}
