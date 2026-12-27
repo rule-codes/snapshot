@@ -17,16 +17,16 @@ extension Snapshot {
 }
 
 extension Snapshot.Faceted {
-    public func capture(_ input: Input) async -> Result {
+    public func capture(_ input: Input) async throws(Snapshot.Error) -> Result {
         var outputs: [Snapshot.Facet<Never, Output>.Output] = []
         for facet in facets {
             outputs.append(
                 Snapshot.Facet<Never, Output>.Output(
                     name: facet.name,
-                    value: await facet.strategy.capture(input)
+                    value: try await facet.strategy.capture(input)
                 )
             )
         }
-        return Result(primary: await primary.capture(input), facets: outputs)
+        return Result(primary: try await primary.capture(input), facets: outputs)
     }
 }

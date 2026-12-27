@@ -66,7 +66,7 @@
         @Test
         func `A synchronous capture wrapped for the async field keeps one closure context`() {
             Self.record(
-                "Snapshot.Strategy.init(suffix: String?, representation: Representation<Output>, comparison: Comparison<Output>, capture: (Input) -> Output)",
+                "Snapshot.Strategy.init(suffix: String?, representation: Representation<Output>, comparison: Comparison<Output>, capture: (Input) throws(Snapshot.Error) -> Output)",
                 expected: 1
             ) {
                 Benchmark.consume(
@@ -87,7 +87,7 @@
                 facets: [Snapshot.Facet<Int, Int>(name: "facet", strategy: Self.strategy)]
             )
             await Self.record("Snapshot.Faceted.capture(_:)", expected: 1) {
-                Benchmark.consume(await faceted.capture(0))
+                do { Benchmark.consume(try await faceted.capture(0)) } catch {}
             }
         }
 
