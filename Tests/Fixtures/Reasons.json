@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Snapshot/Snapshot.Strategy where Output == String.swift dump unseen",
+    "digest": "f85d215f9a8b35b2-2e6e3489aad923ee",
+    "claim": "safe",
+    "reason": "Swift.dump takes a value of any type and writes its mirror as text. The place hands over the input as it came, the empty String declared on the line before as the target, and the default name, indent, depth and item limit, none of which is negative.",
+    "writer": 10057
+  }
+]

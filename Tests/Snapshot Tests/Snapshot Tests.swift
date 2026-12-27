@@ -47,6 +47,18 @@ extension `Snapshot Tests`.Unit {
     }
 
     @Test
+    func `a difference is written as its summary and then its marked lines`() {
+        let bare = Snapshot.Difference(summary: "Binary content differs")
+        let lined = Snapshot.Difference(
+            summary: "1 removed, 1 added",
+            lines: [.context("first"), .removed("old"), .added("new")]
+        )
+
+        #expect(bare.description == "Binary content differs")
+        #expect(lined.description == "1 removed, 1 added\n first\n-old\n+new")
+    }
+
+    @Test
     func `normalizations and redactions compose in order`() {
         let trim = Snapshot.Normalization<String> { $0.replacing(" ", with: "") }
         let lowercase = Snapshot.Normalization<String> { $0.lowercased() }
