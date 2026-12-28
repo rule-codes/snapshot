@@ -32,6 +32,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Snapshot.Difference` (struct)
 - `Snapshot.Difference.Change` (typealias)
 - `Snapshot.Difference.Line` (enum)
+- `Snapshot.Error` (struct)
 - `Snapshot.Facet` (struct)
 - `Snapshot.Facet.Output` (struct)
 - `Snapshot.Faceted` (struct)
