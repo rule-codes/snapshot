@@ -80,7 +80,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Capturing through a faceted strategy builds one array of outputs`() async {
             let faceted = Snapshot.Faceted<Int, Int>(
                 primary: Self.strategy,

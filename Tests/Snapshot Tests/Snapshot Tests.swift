@@ -1,5 +1,6 @@
 import Difference
 import Snapshot
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
@@ -93,7 +94,7 @@ extension `Snapshot Tests`.`Edge Case` {
 }
 
 extension `Snapshot Tests`.Integration {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `strategy composition captures normalized redacted output`() async throws {
         let strategy = Snapshot.Strategy<String, String>.lines
             .pullback { (value: Int) in " value: \(value) " }
@@ -104,7 +105,7 @@ extension `Snapshot Tests`.Integration {
         #expect(strategy.suffix == "txt")
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `faceted capture evaluates primary and named strategies`() async throws {
         let lines = Snapshot.Strategy<String, String>.lines
         let faceted = Snapshot.Faceted(
@@ -128,7 +129,7 @@ private final class Box {
 }
 
 extension `Snapshot Tests`.Integration {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a strategy takes an input that is not Sendable`() async throws {
         let strategy = Snapshot.Strategy<Box, String>.description().pullback { (box: Box) in
             "\(box.value)"
@@ -143,7 +144,7 @@ private struct Named: CustomStringConvertible, CustomDebugStringConvertible {
 }
 
 extension `Snapshot Tests`.Unit {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `text and bytes strategies keep their input and name their difference`() async throws {
         let text = Snapshot.Strategy<String, String>.text
         let bytes = Snapshot.Strategy<[UInt8], [UInt8]>.bytes
@@ -156,7 +157,7 @@ extension `Snapshot Tests`.Unit {
         #expect(bytes.comparison.difference([0], [1])?.summary == "Binary content differs")
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `description strategies capture the description each asks for`() async throws {
         let described: Snapshot.Strategy<Named, String> = .description()
         let debugged: Snapshot.Strategy<Named, String> = .debugDescription()
@@ -167,14 +168,14 @@ extension `Snapshot Tests`.Unit {
         #expect(try await reflected.capture(7) == "Optional(7)")
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the dump strategy captures the structure of a value`() async throws {
         let dump = Snapshot.Strategy<[Int], String>.dump
 
         #expect(try await dump.capture([7]) == "▿ 1 element\n  - 7\n")
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a synchronous capture becomes the strategy's capture`() async throws {
         let double: @Sendable (Int) -> String = { "\($0 * 2)" }
         let strategy = Snapshot.Strategy<Int, String>(
@@ -190,7 +191,7 @@ extension `Snapshot Tests`.Unit {
 }
 
 extension `Snapshot Tests`.Unit {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a capture that fails gives its error through every composition`() async {
         let error = Snapshot.Error("no text for 7")
         let failing = Snapshot.Strategy<Int, String>(suffix: nil, representation: .text, comparison: .lines) {

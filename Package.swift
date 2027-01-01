@@ -26,6 +26,7 @@ let package = Package(
             url: "https://github.com/rule-codes/difference",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -41,6 +42,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Snapshot"),
                 .product(name: "Difference", package: "difference"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Snapshot Tests"
         ),
